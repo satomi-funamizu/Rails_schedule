@@ -18,6 +18,13 @@
   </head>
 
   <body>
+    <% if flash[:notice] %>
+      <p style="color: green; font-weight: bold;"><%= flash[:notice] %></p>
+    <% end %>
+    <% if flash[:alert] %>
+      <p style="color: red; font-weight: bold;"><%= flash[:alert] %></p>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

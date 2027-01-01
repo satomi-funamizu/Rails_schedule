@@ -1,0 +1,40 @@
+<% if post.errors.any? %>
+  <div style="color: red; margin-bottom: 16px;">
+    <ul>
+      <% post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: post do |form| %>
+  <div>
+    <%= form.label :title, "タイトル" %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :start_date, "開始日" %><br>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, "終了日" %><br>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :all_day, "終日" %>
+    <%= form.check_box :all_day %>
+  </div>
+
+  <div>
+    <%= form.label :body, "スケジュールメモ" %><br>
+    <%= form.text_area :body %>
+  </div>
+
+  <div style="margin-top: 12px;">
+    <%= form.submit "保存する" %>
+  </div>
+<% end %>
