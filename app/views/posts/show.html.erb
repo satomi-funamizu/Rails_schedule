@@ -7,11 +7,11 @@
   </tr>
   <tr>
     <th>開始日</th>
-    <td><%= @post.start_date %></td>
+    <td><%= @post.start_date&.strftime("%Y/%m/%d") %></td>
   </tr>
   <tr>
     <th>終了日</th>
-    <td><%= @post.end_date %></td>
+    <td><%= @post.end_date&.strftime("%Y/%m/%d") %></td>
   </tr>
   <tr>
     <th>終日</th>
@@ -26,5 +26,5 @@
 <p>
   <%= link_to "一覧に戻る", posts_path %> |
   <%= link_to "編集する", edit_post_path(@post) %> |
-  <%= link_to "削除", post_path(@post), data: { turbo_method: :delete } %>
+  <%= link_to "削除", post_path(@post), data: { turbo_method: :delete, turbo_confirm: "予定を削除しますか？" } %>
 </p>

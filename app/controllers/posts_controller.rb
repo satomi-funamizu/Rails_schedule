@@ -15,8 +15,10 @@ class PostsController < ApplicationController
   def create
     @post = Post.new(post_params)
     if @post.save
+      flash[:notice] = "スケジュールを登録しました"
       redirect_to posts_path
     else
+      flash.now[:alert] = "スケジュールの登録に失敗しました"
       render :new, status: :unprocessable_entity
     end
   end
@@ -26,14 +28,17 @@ class PostsController < ApplicationController
 
   def update
     if @post.update(post_params)
+      flash[:notice] = "スケジュールを更新しました"
       redirect_to post_path(@post)
     else
+      flash.now[:alert] = "スケジュールの更新に失敗しました"
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @post.destroy
+    flash[:notice] = "スケジュールを削除しました"
     redirect_to posts_path, status: :see_other
   end
 
